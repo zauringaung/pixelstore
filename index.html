@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle, #1a472a 0%, #0a2e1a 100%);
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Falling Snow Animation */
+        .snowflake {
+            color: #fff;
+            font-size: 1.2em;
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            user-select: none;
+            pointer-events: none;
+            cursor: default;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        /* Float Animation for Cards */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+
+    <nav class="p-4 md:p-6 bg-transparent">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <h1 class="text-2xl font-bold tracking-wider text-red-500">Pixel<span class="text-white">STORE</span></h1>
+            </a>
+
+            <!-- Desktop menu -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#" class="hover:text-red-400 transition">Announcements</a>
+                <a href="https://t.me/jc6190" class="bg-red-600 px-4 py-2 rounded-full hover:bg-red-700 transition">Contact Santa</a>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-md bg-white/5 focus:outline-none" aria-label="Open menu">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobile-menu" class="md:hidden px-6 mt-2 hidden">
+            <a href="#" class="block py-2 text-gray-300 hover:text-white">Announcements</a>
+            <a href="https://t.me/jc6190" target="_blank" class="block py-2 text-gray-300 hover:text-white">Contact Santa</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6">
+        <header class="text-center my-8 md:my-12">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-4">Merry Christmas & <br> Happy New Year</h2>
+            <p class="text-gray-300 text-sm sm:text-base">Stay updated with our festive season offers and Gifts.</p>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass p-6 sm:p-8 float">
+                <span class="bg-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase">Hot Deal</span>
+                <h3 class="text-3xl font-bold mt-4">Free Code For 20 Users</h3>
+                <p class="mt-4 text-gray-200">232277,334783,767383,679780,959098,<br>319929,828865,683768,114316,695376<br>
+                789504,654290,407448,515376,127600,<br>105568,903311,237105,820489,112689
+                </p>
+                <button class="mt-6 border border-white px-6 py-2 rounded-lg hover:bg-white hover:text-green-900 transition">Choose Code</button>
+            </div>
+
+            <div class="glass p-6 sm:p-8 float" style="animation-delay: 1.5s;">
+                <span class="bg-green-600 text-xs font-bold px-3 py-1 rounded-full uppercase">New Coming</span>
+                <h3 class="text-3xl font-bold mt-4">Christmas Gift Boxes</h3>
+                <p class="mt-4 text-gray-200">Premium curated sets for your loved ones. Limited stock available.</p>
+                <button class="mt-6 border border-white px-6 py-2 rounded-lg hover:bg-white hover:text-green-900 transition">Tick Now</button>
+            </div>
+
+            <div class="glass p-6 sm:p-8 float" style="animation-delay: 1.5s;">
+                <span class="bg-green-600 text-xs font-bold px-3 py-1 rounded-full uppercase">New Coming</span>
+                <h3 class="text-3xl font-bold mt-4">New Year Gift Boxes</h3>
+                <p class="mt-4 text-gray-200">Premium curated sets for your loved ones. Limited stock available.</p>
+                <button class="mt-6 border border-white px-6 py-2 rounded-lg hover:bg-white hover:text-green-900 transition">Tick Now</button>
+            </div>
+        </div>
+
+        <section class="mt-16 text-center glass p-10">
+            <h3 class="text-2xl font-semibold mb-4">Notice 🎄</h3>
+            <p class="max-w-2xl mx-auto text-gray-300">
+                "ဒီနှစ်မှာ မပြည့်ဝခဲ့တဲ့ ဆန္ဒတွေဟာ လာမယ့်နှစ်အတွက် ခွန်အားတွေ ဖြစ်ပါစေ။ ခရစ္စမတ်မှာ ပျော်ရွှင်ခြင်းတွေ စုဆောင်းပြီး၊ နှစ်သစ်မှာတော့ ရည်မှန်းချက်တွေဆီ အရောက်လှမ်းနိုင်ပါစေလို့ ဆုတောင်းပေးပါတယ်။"
+            </p>
+        </section>
+    </main>
+
+    <footer class="mt-12 border-t border-white/10 pt-8 pb-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 px-6">
+            <div class="text-sm">
+                <h4 class="text-lg font-bold text-red-500">Pixel<span class="text-white">STORE</span></h4>
+                <p class="text-gray-400">© <span id="year"></span> Pixel Store. All rights reserved.</p>
+            </div>
+            <nav aria-label="Footer menu" class="flex gap-4 flex-wrap justify-center">
+                <a href="#" class="text-gray-300 hover:text-white transition">Home</a>
+                <a href="https://zauringaung.github.io/portfolio/" class="text-gray-300 hover:text-white transition">Portfolio</a>
+                <a href="https://door2door-service.blogspot.com" class="text-gray-300 hover:text-white transition">About</a>
+                <a href="https://zhkdev.free.nf" class="text-gray-300 hover:text-white transition">FAQ</a>
+                <a href="https://t.me/jc6190" class="text-gray-300 hover:text-white transition">Contact</a>
+            </nav>
+            <div class="flex gap-3">
+                <a href="https://zauringaung.github.io/portfolio/" target="_blank" class="text-gray-300 hover:text-white" aria-label="Telegram">✈</a>
+                <a href="https://x.com/ZauZhk" target="_blank" class="text-gray-300 hover:text-white" aria-label="Twitter">🐦</a>
+                <a href="https://www.youtube.com/@Musocity4U_2020" target="_blank" class="text-gray-300 hover:text-white" aria-label="Instagram">📸</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Insert current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script>
+        // Mobile nav toggle
+        (function () {
+            const btn = document.getElementById('nav-toggle');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function () {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', String(!expanded));
+                menu.classList.toggle('hidden');
+            });
+            // ensure menu hidden when resizing to desktop
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    menu.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snowflake.style.opacity = Math.random();
+            document.body.appendChild(snowflake);
+            setTimeout(() => { snowflake.remove(); }, 5000);
+        }
+        setInterval(createSnowflake, 100);
+    </script>
+</body>
+</html>
